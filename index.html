@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Minesweeper Odds Calculator</title>
+</head>
+<body>
+    <h1>Minesweeper Odds Calculator</h1>
+    <form action="/calculate" method="GET">
+        <input type="number" name="total_cells" min="1" value="10" required><br><br>
+        <input type="number" name="mines" min="0" value="2" required><br><br>
+        <input type="number" name="clicks" min="1" value="3" required><br><br>
+    <label>Game Mode:</label><br>
+<select name="reshuffle">
+    <option value="0">Standard (No Reshuffle)</option>
+    <option value="1">Reshuffle After Each Click</option>
+</select><br><br>
+    <button type="submit">Calculate Survival Odds</button>
+</form>
+</body>
+</html>
