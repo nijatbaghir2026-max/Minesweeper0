@@ -1,0 +1,21 @@
+name: C and Docker CI
+
+on:
+  push:
+    branches: [ "main", "master" ]
+  pull_request:
+    branches: [ "main", "master" ]
+
+jobs:
+  test-c-docker:
+    runs-on: ubuntu-latest
+
+    steps:
+    - name: Checkout repository
+      uses: actions/checkout@v4
+
+    - name: Make test script executable
+      run: chmod +x test.sh
+
+    - name: Run C and Docker tests
+      run: ./test.sh
