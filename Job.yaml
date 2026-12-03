@@ -1,0 +1,14 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: minesweeper-odds-job
+spec:
+  template:
+    spec:
+      containers:
+      - name: minesweeper-container
+        image: minesweeper-app:latest
+        imagePullPolicy: Never
+        args: ["10", "2", "3", "0"]
+      restartPolicy: Never
+  backoffLimit: 2

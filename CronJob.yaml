@@ -1,0 +1,16 @@
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: minesweeper-odds-cronjob
+spec:
+  schedule: "0 * * * *"
+  jobTemplate:
+    spec:
+      template:
+        spec:
+          containers:
+          - name: minesweeper-container
+            image: minesweeper-app:latest
+            imagePullPolicy: Never
+            args: ["16", "4", "5", "1"]
+          restartPolicy: Never
